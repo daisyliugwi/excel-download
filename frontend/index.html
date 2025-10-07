@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Download Excel File</title>
+</head>
+
+<body>
+  <h1>Download Excel File from Azure API</h1>
+  <button onclick="downloadExcel()">Download Excel</button>
+
+  <script>
+    const isLocal = window.location.hostname === 'localhost';
+
+    const BACKEND_URL = isLocal
+      ? 'http://localhost:3000'           // local backend URL
+      : 'https://your-production-backend.com';  // deployed backend URL
+
+    function downloadExcel() {
+      // Create a temporary link to trigger download
+      const link = document.createElement('a');
+      link.href = `${BACKEND_URL}/api/download`;
+      link.download = 'report.xlsx';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  </script>
+</body>
+
+</html>
